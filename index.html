@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justicia Implacable (2021) | Jason Statham &amp; Guy Ritchie</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap');
+
+    :root {
+      --bg-dark: #0a0b0d;
+      --bg-panel: #13161a;
+      --bg-card: #191d23;
+      --accent-amber: #d97706;
+      --accent-gold: #f59e0b;
+      --accent-red: #991b1b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .badge, .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Navegación */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 11, 13, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--accent-gold);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 1.5rem 4rem;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(217, 119, 6, 0.16), transparent 55%),
+        linear-gradient(135deg, #07080a 0%, #111419 50%, #1c140d 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "FORTICO SECURITY // UNIT 04";
+      position: absolute;
+      right: -2rem;
+      bottom: 8%;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.025);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent-gold);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 3px;
+    }
+
+    .badge-dark {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.22em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-amber);
+      color: #0a0b0d;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Ficha Técnica Card en Hero */
+    .dossier-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-gold);
+      padding: 2rem;
+      border-radius: 6px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .dossier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dossier-header h3 {
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+    }
+
+    .rating-box {
+      background: #1f242c;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      padding-bottom: 0.5rem;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-value {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* Secciones Generales */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      color: var(--accent-gold);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+
+    /* Sinopsis y Estructura */
+    .synopsis-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .synopsis-text p {
+      color: #d1d5db;
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .quote-box {
+      background: var(--bg-panel);
+      border-left: 4px solid var(--accent-gold);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .quote-box cite {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Actos Narrativos Interactivos */
+    .acts-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+
+    .acts-panel h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .act-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .act-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.65rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .act-btn.active, .act-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-main);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .act-content {
+      background: var(--bg-dark);
+      padding: 1.25rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      min-height: 150px;
+    }
+
+    .act-content h4 {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent-gold);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .act-content p {
+      font-size: 0.94rem;
+      color: #d1d5db;
+    }
+
+    /* Reparto */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cast-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1.5rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .cast-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .cast-role {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cast-card h3 {
+      font-size: 1.35rem;
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .cast-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Curiosidades */
+    .trivia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .trivia-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .trivia-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: rgba(245, 158, 11, 0.25);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .trivia-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .trivia-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #07080a;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .synopsis-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">FORTICO <span>//</span> WRATH OF MAN</a>
+      <nav>
+        <ul>
+          <li><a href="#sinopsis">Sinopsis</a></li>
+          <li><a href="#estructura">Estructura</a></li>
+          <li><a href="#reparto">Reparto</a></li>
+          <li><a href="#curiosidades">Datos Clave</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<h1>Johnny Cash - Folsom prison</h1>
+  <main>
+    <!-- HERO -->
+    <section class="hero" style="max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem;">
+      <div class="hero-grid">
+        <div>
+          <div class="tag-row">
+            <span class="badge">2021</span>
+            <span class="badge badge-dark">Acción / Thriller Neo-Noir</span>
+            <span class="badge badge-dark">119 Min</span>
+          </div>
+          <h1>
+            <span>Jason Statham &bull; Guy Ritchie</span>
+            Justicia Implacable
+          </h1>
+          <p class="hero-subtitle">
+            Conocida originalmente como <em>Wrath of Man</em>, esta fría y metódica historia de venganza reúne nuevamente a Jason Statham con el director Guy Ritchie en el violento mundo de los camiones blindados de Los Ángeles.
+          </p>
+          <div class="hero-actions">
+            <a href="#sinopsis" class="btn btn-primary">Explorar la Historia</a>
+            <a href="#reparto" class="btn btn-outline">Ver Elenco Principal</a>
+          </div>
+        </div>
+
+        <aside class="dossier-card">
+          <div class="dossier-header">
+            <h3>Expediente de Producción</h3>
+            <span class="rating-box">IMDb 7.1 / 10</span>
+          </div>
+          <ul class="spec-list">
+            <li>
+              <span class="spec-label">Título Original</span>
+              <span class="spec-value">Wrath of Man</span>
+            </li>
+            <li>
+              <span class="spec-label">Dirección</span>
+              <span class="spec-value">Guy Ritchie</span>
+            </li>
+            <li>
+              <span class="spec-label">Protagonista</span>
+              <span class="spec-value">Jason Statham (Patrick Hill / "H")</span>
+            </li>
+            <li>
+              <span class="spec-label">Banda Sonora</span>
+              <span class="spec-value">Christopher Benstead</span>
+            </li>
+            <li>
+              <span class="spec-label">Basada en</span>
+              <span class="spec-value"><em>Le Convoyeur</em> (2004)</span>
+            </li>
+            <li>
+              <span class="spec-label">Estreno</span>
+              <span class="spec-value">Mayo de 2021</span>
+            </li>
+            <li>
+              <span class="spec-label">Recaudación Mundial</span>
+              <span class="spec-value">~$104 millones USD</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SINOPSIS Y ESTRUCTURA -->
+    <section id="sinopsis">
+      <div class="section-header">
+        <span class="section-kicker">01 // La Trama</span>
+        <h2>Un guardia nuevo con una agenda oculta</h2>
+      </div>
+
+      <div class="synopsis-grid">
+        <div class="synopsis-text">
+          <p>
+            Tras una serie de atracos mortales contra la empresa de transporte de valores <strong>Fortico Security</strong> en Los Ángeles, un hombre reservado y de pocas palabras llamado <strong>Patrick Hill</strong> —apodado simplemente <strong>"H"</strong>— solicita empleo como guardia de camiones blindados.
+          </p>
+          <p>
+            Aunque apenas aprueba los exámenes físicos y de tiro con la calificación mínima necesaria, H sorprende a sus compañeros cuando frustra un intento de robo con una frialdad letal y una puntería quirúrgica. Pronto queda claro que su ingreso a la compañía no es casualidad: busca infiltrarse para cazar a los responsables de una tragedia personal ocurrida meses atrás.
+          </p>
+          <p>
+            A diferencia del humor ácido habitual en otras cintas de Guy Ritchie, <em>Justicia Implacable</em> apuesta por un tono sombrío, tenso y implacable, sostenido por una partitura grave y repetitiva que incrementa la sensación de amenaza inevitable.
+          </p>
+
+          <blockquote class="quote-box">
+            "No busco dinero. Busco a los hombres que estaban en ese camión."
+            <cite>— Patrick "H" Hill (Jason Statham)</cite>
+          </blockquote>
+        </div>
+
+        <div class="acts-panel" id="estructura">
+          <h3>Narrativa en 4 Capítulos</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+            La película reconstruye el mismo atraco desde distintas perspectivas y líneas temporales. Selecciona un capítulo:
+          </p>
+          <div class="act-tabs">
+            <button class="act-btn active" onclick="showAct(0, this)">I. Un Espíritu Oscuro</button>
+            <button class="act-btn" onclick="showAct(1, this)">II. Tierra Quemada</button>
+            <button class="act-btn" onclick="showAct(2, this)">III. Malos Animales</button>
+            <button class="act-btn" onclick="showAct(3, this)">IV. Hígado, Pulmones...</button>
+          </div>
+          <div class="act-content" id="act-display">
+            <h4>I. Un Espíritu Oscuro (A Dark Spirit)</h4>
+            <p>
+              Presenta la llegada de "H" a Fortico Security, su entrenamiento junto a Bullet y su implacable reacción durante dos intentos de asalto, despertando tanto admiración como sospechas entre sus colegas y el FBI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPARTO -->
+    <section id="reparto">
+      <div class="section-header">
+        <span class="section-kicker">02 // Personajes</span>
+        <h2>Elenco Principal</h2>
+      </div>
+
+      <div class="cast-grid">
+        <article class="cast-card">
+          <span class="cast-role">Patrick "H" Hill</span>
+          <h3>Jason Statham</h3>
+          <p>
+            Un misterioso operativo con un pasado criminal de alto nivel que se infiltra como guardia blindado movido por una venganza fría y metódica.
+          </p>
+        </article>
+
+        <article class="cast-card">
+          <span class="cast-role">Bullet</span>
+          <h3>Holt McCallany</h3>
+          <p>
+            Veterano conductor de Fortico Security que entrena a H y se convierte en su compañero más cercano dentro de la empresa.
+          </p>
+        </article>
+
+        <article class="cast-card">
+          <span class="cast-role">Jan</span>
+          <h3>Scott Eastwood</h3>
+          <p>
+            Un exmilitar impredecible y violento que forma parte de una célula de antiguos soldados especializados en asaltos tácticos.
+          </p>
+        </article>
+
+        <article class="cast-card">
+          <span class="cast-role">Boy Sweat Dave</span>
+          <h3>Josh Hartnett</h3>
+          <p>
+            Compañero de escuadrón en Fortico cuyo nerviosismo contrasta con la absoluta calma de H bajo fuego.
+          </p>
+        </article>
+
+        <article class="cast-card">
+          <span class="cast-role">Jackson</span>
+          <h3>Jeffrey Donovan</h3>
+          <p>
+            El calculador líder de un grupo de exveteranos de guerra que planifica el golpe definitivo contra el depósito central de Fortico.
+          </p>
+        </article>
+
+        <article class="cast-card">
+          <span class="cast-role">Agente King</span>
+          <h3>Andy García</h3>
+          <p>
+            Un agente federal con conexiones en las sombras que sigue de cerca los movimientos de H y decide darle margen para actuar.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades">
+      <div class="section-header">
+        <span class="section-kicker">03 // Detrás de Cámaras</span>
+        <h2>Datos Clave de la Película</h2>
+      </div>
+
+      <div class="trivia-grid">
+        <div class="trivia-item">
+          <div class="trivia-num">01</div>
+          <h3>Cuarta colaboración Statham–Ritchie</h3>
+          <p>
+            Marcó el reencuentro entre Jason Statham y Guy Ritchie después de 16 años, tras haber trabajado juntos en <em>Lock, Stock and Two Smoking Barrels</em> (1998), <em>Snatch</em> (2000) y <em>Revolver</em> (2005).
+          </p>
+        </div>
+
+        <div class="trivia-item">
+          <div class="trivia-num">02</div>
+          <h3>Remake de un thriller francés</h3>
+          <p>
+            La historia está basada en la película francesa <em>Le Convoyeur</em> (2004), dirigida por Nicolas Boukhrief, aunque Ritchie amplía la escala de acción y el trasfondo táctico de los atracadores.
+          </p>
+        </div>
+
+        <div class="trivia-item">
+          <div class="trivia-num">03</div>
+          <h3>Cameo de Post Malone</h3>
+          <p>
+            El músico estadounidense Post Malone realiza una aparición especial como uno de los asaltantes durante el primer atraco que frustra el personaje de Statham.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ficha informativa dedicada a <strong>Justicia Implacable (Wrath of Man, 2021)</strong> &bull; Dirigida por Guy Ritchie y protagonizada por Jason Statham.</p>
+  </footer>
+
+  <script>
+    const acts = [
+      {
+        title: "I. Un Espíritu Oscuro (A Dark Spirit)",
+        text: "Presenta la llegada de 'H' a Fortico Security, su entrenamiento junto a Bullet y su implacable reacción durante dos intentos de asalto, despertando tanto admiración como sospechas entre sus colegas y el FBI."
+      },
+      {
+        title: "II. Tierra Quemada (Scorched Earth)",
+        text: "Retrocede cinco meses en el tiempo para revelar la verdadera identidad de H como jefe de una organización criminal en Los Ángeles y el trágico evento en el que su hijo Dougie pierde la vida durante un asalto."
+      },
+      {
+        title: "III. Malos Animales, Malos (Bad Animals, Bad)",
+        text: "Cambia la perspectiva hacia el grupo de exmilitares liderados por Jackson y Jan, mostrando cómo planean con precisión quirúrgica el robo multimillonario del 'Black Friday' en las instalaciones de Fortico."
+      },
+      {
+        title: "IV. Hígado, Pulmones, Bazo y Corazón",
+        text: "Convergen todas las líneas narrativas en el asalto final al depósito central de Fortico Security, donde H cierra su lista de objetivos uno por uno."
+      }
+    ];
+
+    function showAct(index, btn) {
+      document.querySelectorAll('.act-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const display = document.getElementById('act-display');
+      display.innerHTML = `
+        <h4>${acts[index].title}</h4>
+        <p>${acts[index].text}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
